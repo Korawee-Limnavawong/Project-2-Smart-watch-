@@ -81,9 +81,6 @@ Arduino sketches are in [`firmware/`](firmware/); see [`firmware/README.md`](fir
    network. The ESP32 only does **2.4 GHz**, so set a phone hotspot to 2.4 GHz. `secrets.h` is in `.gitignore`.
 4. Flash `Smartwatch_v2`. If the upload hangs at "Connecting...": hold **BOOT**, tap **RST**, release BOOT, upload, then tap RST.
 
-> Keep the project path ASCII-only. A path with non-ASCII characters (e.g. a localized `Documents` folder) can
-> break library includes ("GxEPD2_BW.h: No such file").
-
 ### Controls
 
 | Button (GPIO 2) | Action |
