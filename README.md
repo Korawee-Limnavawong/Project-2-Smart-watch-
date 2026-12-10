@@ -4,7 +4,8 @@ A one-button smartwatch with a 1.54" e-paper screen and a wrist heart-rate / SpO
 32 × 50 mm two-layer PCB. Built for the Electronic Lab course (Laboratory Project 2).
 
 <p align="center">
-  <img src="KiCad_project2/render_top_v5.png" width="300" alt="PCB top render">
+  <img src="<img width="1176" height="1568" alt="render_top_v2" src="https://github.com/user-attachments/assets/61d62bee-4fe8-4d8b-b7c6-de8c1d627bd8" />
+" width="300" alt="PCB top render">
   &nbsp;&nbsp;
   <img src="KiCad_project2/render_bottom_v5.png" width="300" alt="PCB bottom render">
 </p>
