@@ -4,9 +4,8 @@ A one-button smartwatch with a 1.54" e-paper screen and a wrist heart-rate / SpO
 32 × 50 mm two-layer PCB. Built for the Electronic Lab course (Laboratory Project 2).
 
 <p align="center">
-  <img src="<img width="1176" height="1568" alt="render_top_v2" src="https://github.com/user-attachments/assets/61d62bee-4fe8-4d8b-b7c6-de8c1d627bd8" />
-" width="300" alt="PCB top render">
-  &nbsp;&nbsp;
+  <img width="300" alt="render_top_v2" src="https://github.com/user-attachments/assets/036470cd-780a-4fd0-a4f2-fc6789d6ea0d" />
+
   <img src="KiCad_project2/render_bottom_v5.png" width="300" alt="PCB bottom render">
 </p>
 
@@ -51,6 +50,7 @@ Bill of materials, same items and order as [`Smartwatch_Design_Files/BOM/BOM.xls
 | E-paper SCK / MOSI / CS / DC / RES / BUSY | 12 / 11 / 10 / 9 / 8 / 7 |
 | MAX30102 SDA / SCL | 5 / 6 (INT not connected; the firmware polls the FIFO) |
 | Button SW1 | 2 (RTC GPIO, used for deep-sleep wake) |
+<img width="747" height="323" alt="image" src="https://github.com/user-attachments/assets/06975bff-8e0f-4767-b448-0c7ee16a24c7" />
 
 ### PCB design
 
@@ -59,9 +59,12 @@ Bill of materials, same items and order as [`Smartwatch_Design_Files/BOM/BOM.xls
 - ERC 0 errors, DRC 0 errors, schematic/PCB parity clean
 - Made in **KiCad 10**: the project is in [`KiCad_project2/`](KiCad_project2/), and JLCPCB-ready Gerbers and drill files are in
   [`KiCad_project2/fab/`](KiCad_project2/fab/)
-- Schematic, layout, BOM and design notes (PDF): [`KiCad_project2/deliverables/`](KiCad_project2/deliverables/)
+- Schematic, layout, BOM and design notes (PDF): [`KiCad_project2/deliverables/`](KiCad_project2/deliverables/)</p>
+Top Layer</p>
+<img width="300" alt="render_top_v5" src="https://github.com/user-attachments/assets/18c15a2f-d2bd-4cd3-87dd-448bad854df9" /></p>
+Bottom Layer</p>
+<img width="300" alt="render_bottom_v5" src="https://github.com/user-attachments/assets/f00a32eb-eab7-4176-9b8e-b5ca96084232" /></p>
 
-<p align="center"><img src="spice_sim/figures/kicad_schematic.svg" width="720" alt="Schematic"></p>
 
 ## Firmware
 
