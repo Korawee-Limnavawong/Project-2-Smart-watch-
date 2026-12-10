@@ -111,29 +111,6 @@ against the design targets. The full write-up, with models, hand calculations, p
   <img src="spice_sim/figures/btn_release.svg" width="560" alt="Button release with and without C3">
 </p>
 
-To re-run (Windows, KiCad 10 installed, Python with numpy):
-
-```bash
-cd spice_sim
-python run_all.py   # runs every netlist, writes figures/ and results.json (~5 s)
-python report.py    # rebuilds the HTML/PDF report (uses Microsoft Edge to print the PDF)
-```
-
-The netlists (`*.cir`, `power_rail.lib`) are plain SPICE and also open in LTspice.
-
-## Repository layout
-
-```
-├── firmware/                  Arduino sketches (Stage 1 hardware check, Smartwatch v2)
-├── libraries/                 Known-good library versions (zip)
-├── KiCad_project2/            KiCad 10 project (schematic, PCB, custom symbols/footprints)
-│   ├── fab/                   Gerbers + drill files for JLCPCB
-│   └── deliverables/          Schematic, PCB layout, BOM, design notes
-├── Smartwatch_Design_Files/   Submission bundle (BOM, DRC, ERC, Gerber, drill, docs)
-├── spice_sim/                 SPICE netlists, simulation runner, figures, report
-└── addon/                     Original project brief and assignment notes
-```
-
 ## Lessons learned
 
 ### Designing the custom PCB
