@@ -57,9 +57,9 @@ Bill of materials, same items and order as [`Smartwatch_Design_Files/BOM/BOM.xls
 - 32 × 50 mm, 2 layers, 1.6 mm FR-4. Top layer is a 3V3 pour and bottom layer a GND pour
 - Four M2 mounting holes lined up with the display module
 - ERC 0 errors, DRC 0 errors, schematic/PCB parity clean
-- Made in **KiCad 10**: the project is in [`KiCad_project2/`](KiCad_project2/), and JLCPCB-ready Gerbers and drill files are in
-  [`KiCad_project2/fab/`](KiCad_project2/fab/)
-- Schematic, layout, BOM and design notes (PDF): [`KiCad_project2/deliverables/`](KiCad_project2/deliverables/)</p>
+- Made in **KiCad 10**: the project is in [`Smartwatch_Design_Files\KiCad`](Smartwatch_Design_Files\KiCad), and JLCPCB-ready Gerbers and drill files are in
+  [`Smartwatch_Design_Files\Drill`](Smartwatch_Design_Files\Drill)
+- Schematic, layout, BOM and design notes (PDF): [`Smartwatch_Design_Files`](Smartwatch_Design_Files)</p>
 Top Layer</p>
 <img width="300" alt="render_top_v5" src="https://github.com/user-attachments/assets/18c15a2f-d2bd-4cd3-87dd-448bad854df9" /></p>
 Bottom Layer</p>
@@ -96,9 +96,9 @@ Arduino sketches are in [`firmware/`](firmware/); see [`firmware/README.md`](fir
 
 ## SPICE simulation
 
-[`spice_sim/`](spice_sim/) checks the analog behaviour of the design in ngspice (the engine bundled with KiCad 10)
+checks the analog behaviour of the design in ngspice (the engine bundled with KiCad 10)
 against the design targets. The full write-up, with models, hand calculations, plots and limitations, is
-[`spice_sim/SPICE_Simulation_Report.pdf`](spice_sim/SPICE_Simulation_Report.pdf).
+[`SPICE_Simulation_Report.pdf`](SPICE_Simulation_Report.pdf).
 
 | Simulation | Result |
 |---|---|
@@ -107,9 +107,6 @@ against the design targets. The full write-up, with models, hand calculations, p
 | I2C to the MAX30102 | 72 ns rise time against a 300 ns limit at 400 kHz |
 | E-paper SPI clock (76 mm track) | No double clocking; ±0.8 V overshoot at default drive, removed by a weaker GPIO drive setting |
 
-<p align="center">
-  <img src="spice_sim/figures/btn_release.svg" width="560" alt="Button release with and without C3">
-</p>
 
 ## Lessons learned
 
