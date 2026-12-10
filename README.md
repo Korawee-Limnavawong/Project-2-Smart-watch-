@@ -14,7 +14,7 @@ A one-button smartwatch with a 1.54" e-paper screen and a wrist heart-rate / SpO
 
 ## Features
 
-- **Clock** with a 7-segment face and a Pip-Boy style footer, synced over Wi-Fi (NTP, UTC+7) in the background
+- **Clock** with a 7-segment face, synced over Wi-Fi (NTP, UTC+7) in the background
 - **Heart rate and SpO₂** from a MAX30102 on the underside of the board, so it reads from the wrist (8 s scan)
 - **One button** for everything: click, triple-click, hold and long-hold each do something different
 - **E-paper**: the image stays without power; minute ticks use fast partial refreshes, screen changes use full refreshes (no ghosting)
@@ -25,16 +25,25 @@ A one-button smartwatch with a 1.54" e-paper screen and a wrist heart-rate / SpO
 
 ## Hardware
 
-| Part | Notes |
-|---|---|
-| ESP32-S3 Super Mini | Dual-core 240 MHz, Wi-Fi; its on-board regulator makes 3.3 V |
-| diymore 1.54" e-paper, 200 × 200 | SSD1681 controller, SPI. GxEPD2 driver: `GxEPD2_154_GDEY0154D67` |
-| GY-30102 (MAX30102) | Pulse oximeter, I2C; mounted on the bottom layer, facing the wrist |
-| SW1 push button | Active LOW, with an R1 = 10 kΩ pull-up and C3 = 100 nF hardware debounce (τ = 1 ms) |
-| C1, C2 | 100 nF decoupling at the e-paper and the MAX30102 |
-| 3.7 V LiPo + slide switch | On the Super Mini's battery pads |
+Bill of materials, same items and order as [`Smartwatch_Design_Files/BOM/BOM.xlsx`](Smartwatch_Design_Files/BOM/BOM.xlsx):
 
-### Pinout (fixed in copper)
+| # | Ref | Qty | Part | Value | Role in the watch | Price (THB) |
+|---|---|---|---|---|---|--:|
+| 1 | U1 | 1 | ESP32-S3 Super Mini development board | – | Main controller: dual-core 240 MHz, Wi-Fi; its on-board regulator makes 3.3 V | 192 |
+| 2 | E-paper-display1 | 1 | diymore 1.54" 200 × 200 e-paper module | – | Display, SPI (SSD1681). GxEPD2 driver: `GxEPD2_154_GDEY0154D67` | 275 |
+| 3 | MAX30102-MODULE1 | 1 | GY-30102 (MAX30102) pulse oximeter module | – | Heart rate / SpO₂, I2C; on the bottom layer, facing the wrist | 100 |
+| 4 | C1, C2, C3 | 3 | Ceramic capacitor, 0805 | 100 nF | C1, C2: supply decoupling at the e-paper and the MAX30102. C3: button debounce | 6 |
+| 5 | R1 | 1 | Resistor, 0805 | 10 kΩ | Button pull-up; with C3 gives τ = R1·C3 = 1 ms | 1 |
+| 6 | SW1 | 1 | Push button | – | The only button, active LOW on GPIO 2 | 3 |
+| 7 | – | 1 | Printed circuit board, rev 2 | 32 × 50 mm, 2-layer, 1.6 mm | Made by JLCPCB from the files in `KiCad_project2/fab/` | 121.36 |
+| 8 | – | 1 | LiPo battery 402030 | 3.7 V, 250 mAh | Soldered to the Super Mini's battery pads | 72 |
+| 9 | – | 1 | Slide switch | – | Power ON/OFF, in series with the battery | 5 |
+| 10 | – | 2 | Brass rod | Ø2.0 mm, 6 per pack | Mounting, through the board's Ø2.2 mm holes | 189 |
+| 11 | – | 1 | 3D-printed case | – | Printed by CraftLabs3D | 100 |
+| 12 | – | 1 | Watch band | – | – | 80 |
+| **Total** | | |  | | | **1,144.36** |
+
+### Connection
 
 | Signal | GPIO |
 |---|---|
@@ -42,7 +51,7 @@ A one-button smartwatch with a 1.54" e-paper screen and a wrist heart-rate / SpO
 | MAX30102 SDA / SCL | 5 / 6 (INT not connected; the firmware polls the FIFO) |
 | Button SW1 | 2 (RTC GPIO, used for deep-sleep wake) |
 
-### PCB (rev 2)
+### PCB design
 
 - 32 × 50 mm, 2 layers, 1.6 mm FR-4. Top layer is a 3V3 pour and bottom layer a GND pour
 - Four M2 mounting holes lined up with the display module
@@ -126,13 +135,50 @@ The netlists (`*.cir`, `power_rail.lib`) are plain SPICE and also open in LTspic
 
 ## Lessons learned
 
-- **Never wire a button straight to VCC.** On the breadboard it held the pin HIGH, and pressing the button shorted 3V3 to
-  GND. Wire GPIO → button → GND, with a pull-up resistor (or the internal pull-up) doing the pulling.
-- **4-leg tactile switches:** use diagonal legs, so you are sure to go through the switch.
-- **Pick the exact e-paper driver.** `GxEPD2_154_D67` looked faded and blurry on this panel; `GxEPD2_154_GDEY0154D67` is sharp.
-- **I2C "devices" everywhere in a scan** (0x03, 0x04, ...) means SDA is stuck LOW, usually from an unsoldered header.
-- **E-paper is bistable:** it keeps its image with the power off and only draws current while refreshing.
-- **No 32 kHz crystal** on the Super Mini, so the internal RTC drifts noticeably. The firmware measures it at each sync.
+### Designing the custom PCB
+
+This was the first board we designed ourselves: the breadboard prototype had to shrink to 32 × 50 mm and fit behind
+the display, with the sensor touching the skin.
+
+- **Measure the real modules before drawing footprints.** We measured the display module's mounting holes with
+  calipers (Ø2 mm holes, 1.4 / 1.1 / 1.3 mm from the edges) and placed the board holes from those numbers. We also
+  checked every module's pin order against the part in hand, because online listings and library symbols don't always match.
+- **Placement follows the body.** The MAX30102 sits on the bottom layer so it presses against the wrist. Every SMD part is on
+  that side too, so only one side needs hand SMD soldering, and the 0805 hand-solder footprints leave room for an iron.
+- **Let the manufacturer's rules set the numbers.** Power tracks are 20 mil and signal tracks 16 mil (20 mil failed clearance on
+  7 of 9 nets), checked against JLCPCB's published limits. Full 3V3 and GND pours give low supply impedance and short return paths.
+- **An autorouter is a starting point, not the finish.** Freerouting finished the board with a single via, but some tracks came
+  back at the wrong width and had to be fixed by hand.
+- **Re-run checks after every change.** ERC, DRC and schematic/PCB parity all ended at 0 errors, and the Gerbers were
+  re-exported after the last edit. Stale fabrication files are an easy, expensive mistake.
+
+### Breadboard bring-up
+
+- **Never wire a button straight to VCC.** Our first button was also wired to 3V3, so the pin was stuck HIGH and every press
+  shorted 3V3 to GND. The correct wiring is GPIO → button → GND, with a pull-up resistor (R1, or the internal pull-up) doing the
+  pulling. A resistor limits the current; a wire doesn't.
+- **4-leg tactile switches have their legs connected in pairs.** Using diagonal legs guarantees the signal goes through the switch
+  instead of through a pair that is always connected.
+- **An I2C scan that finds a "device" at almost every address is a wiring fault.** Ours answered from 0x03 upwards because SDA
+  was stuck LOW through unsoldered header pins. A good bus shows only the MAX30102 at `0x57` (part ID `0x15`).
+- **Keep project paths ASCII-only.** A folder name in Thai broke the Arduino library includes ("GxEPD2_BW.h: No such file");
+  moving the project to a plain ASCII path fixed it.
+
+### Display and firmware
+
+- **The exact display driver matters.** `GxEPD2_154_D67` drove the same-size panel, but the image looked faded and blurry;
+  `GxEPD2_154_GDEY0154D67` matches this panel and is sharp. Panels that look identical can need different settings.
+- **E-paper is bistable.** It keeps its image with the power off and only draws current while refreshing, which is great for
+  battery life. It also means a sleeping watch kept showing a frozen, wrong time, which is why it now draws a moon screen before deep sleep.
+- **Partial refreshes leave ghosts.** Partial refresh only changes the pixels that differ, so switching to a whole new layout left
+  marks of the old one. Screen changes now use a full refresh, and minute ticks stay fast partial refreshes.
+- **No crystal, no accurate clock.** The Super Mini has no 32 kHz crystal, so its internal RTC drifts. The firmware measures the
+  drift (s/day) at each Wi-Fi sync instead of assuming it.
+
+### Simulation
+
+- **SPICE caught what hand calculations skipped.** The ESP32's internal pull-up sits in parallel with R1, so the real debounce time
+  constant is 0.82 ms, not 1 ms. The weak point of the power path turned out to be regulator headroom at low battery, not decoupling.
 
 ## Disclaimer
 
